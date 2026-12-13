@@ -1,0 +1,28 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <Version>1.2.1</Version>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <ApplicationIcon Condition="Exists('Framecut.ico')">Framecut.ico</ApplicationIcon>
+    <DefaultItemExcludes>$(DefaultItemExcludes);.build/**;tests/**;release/**</DefaultItemExcludes>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Smoke)'=='true'">
+    <DefineConstants>$(DefineConstants);SMOKE</DefineConstants>
+    <AssemblyName>Framecut.SmokeTests</AssemblyName>
+  </PropertyGroup>
+  <ItemGroup Condition="'$(Smoke)'=='true'">
+    <Compile Include="tests/Smoke.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="engine/*;Tides.mp4;README.md" CopyToOutputDirectory="PreserveNewest" ExcludeFromSingleFile="true"/>
+    <Resource Include="Fonts/*.ttf"/>
+    <Content Include="Fonts/*-OFL.txt" Link="engine/%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" ExcludeFromSingleFile="true"/>
+    <Using Include="System.IO"/>
+    <Using Include="System.Globalization.CultureInfo" Static="true"/>
+  </ItemGroup>
+</Project>
