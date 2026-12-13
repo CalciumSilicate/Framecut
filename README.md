@@ -1,5 +1,8 @@
 # Framecut
 
+> [!WARNING]
+> **AI Slop，仅自用。**
+
 Framecut 是一款 Windows x64 原生视频剪辑器。用 **D / F** 逐帧定位，按 **I / O** 从一个视频里截取多个片段，调整顺序后导出 MP4。可以给成片配音，也可以让外部录音跟随原视频的剪切点。预览、音频分析和编码都在本机完成。
 
 **[下载 Windows 版](https://github.com/CalciumSilicate/Framecut/releases/latest)** · [快捷键](#快捷键) · [导出设置](#导出) · [源码构建](#源码构建)
